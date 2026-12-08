@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c8102e">
+<title>FitStreak 🔥 Track. Level up. Repeat.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo">🔥 Fit<span>Streak</span></div>
+  <div class="chips">
+    <div class="chip" id="levelChip">Lv 1 · 0 XP</div>
+    <button class="btn ghost sm" id="coachBtn">🐱 Coach</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="add" class="on"><i>➕</i><span>Add Activity</span></button>
+  <button data-tab="daily"><i>✅</i><span>Daily Tracker</span></button>
+  <button data-tab="weekly"><i>🎯</i><span>Weekly Goals</span></button>
+  <button data-tab="dash"><i>🏆</i><span>Dashboard</span></button>
+</nav>
+
+<main>
+  <section id="add" class="view on">
+    <h1>Add New Activity</h1>
+    <p class="sub">Pick something you want to do every day. Emojis welcome 😍</p>
+    <form id="addForm" class="card">
+      <label>Name of activity
+        <input id="aName" maxlength="40" placeholder="🏃 Morning run" required>
+      </label>
+      <div class="emojis" id="emojiRow"></div>
+      <div class="row2">
+        <label>Daily goal (mins)<input id="aDaily" type="number" min="1" placeholder="30" required></label>
+        <label>Weekly goal (mins)<input id="aWeekly" type="number" min="1" placeholder="150" required></label>
+      </div>
+      <label>Description<textarea id="aDesc" rows="3" placeholder="Why this matters to you…"></textarea></label>
+      <button class="btn" type="submit">Add Activity</button>
+    </form>
+  </section>
+
+  <section id="daily" class="view">
+    <h1>Daily Tracker</h1>
+    <p class="sub">Log today's minutes and watch your goals fill up.</p>
+    <input id="search" class="search" type="search" placeholder="🔍 Search activity by name">
+    <div id="dailyList" class="list"></div>
+  </section>
+
+  <section id="weekly" class="view">
+    <h1>Weekly Goals</h1>
+    <p class="sub">Your week resets every Monday.</p>
+    <div id="weeklyGrid" class="grid"></div>
+  </section>
+
+  <section id="dash" class="view">
+    <h1>Dashboard</h1>
+    <div class="grid stats" id="stats"></div>
+    <div class="card" id="levelBox"></div>
+    <div class="card"><h3>Badges</h3><div id="badges" class="badges"></div></div>
+    <div class="card" id="memBox">
+      <div class="between"><h3>💖 Favourite Memory</h3><button class="btn sm" data-act="addmem">Add memory</button></div>
+      <div id="memList" class="mems"></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast"></div>
+<div id="modal" class="overlay hidden"><div class="modal" id="modalBox"></div></div>
+
+<div id="coach" class="hidden">
+  <div id="spot"></div>
+  <div id="guide">
+    <img src="assets/coach.jpg" alt="Coach cat">
+    <div class="bubble">
+      <p id="gText"></p>
+      <div class="gbtns"><button class="btn ghost sm" id="gSkip">Skip</button><button class="btn sm" id="gNext">Next</button></div>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
